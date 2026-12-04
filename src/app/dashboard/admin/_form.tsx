@@ -7,7 +7,7 @@ import { FormEvent, FormEventHandler, useCallback } from "react"
 import { AdminDataController } from "@/api/v1/admin/AdminData_connect"
 import { AdminDataResponse } from "@/api/v1/admin/AdminData_pb"
 import { AuthController } from "@/api/v1/admin/Auth_connect"
-import { Stores } from "@/api/v1/shared/Store_pb"
+import { Stores } from "@/api/v1/admin/Store_pb"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -55,6 +55,10 @@ export const Form = ({ adminData, storeData }: Props) => {
           case SubmitType.Save:
             if (!name) {
               alert("名前は必須です。")
+              return
+            }
+            if (!belongTo) {
+              alert("所属店舗は必須です。")
               return
             }
             if (isNew) {
@@ -122,11 +126,6 @@ export const Form = ({ adminData, storeData }: Props) => {
         type="mail"
         defaultValue={admin?.Mail}
       />
-      {/* 
-      <Label htmlFor="password" className="required">
-        パスワード
-      </Label>
-      <Input id="password" name="password" className="w-full" type="password" /> */}
       {!isNew && (
         <>
           <Label htmlFor="is-active" className="mt-4">
@@ -150,7 +149,7 @@ export const Form = ({ adminData, storeData }: Props) => {
           </RadioGroup>
         </>
       )}
-      <Label htmlFor="belong-store">所属店舗</Label>
+      <Label htmlFor="belong-store" className="required">所属店舗</Label>
       <Select name="belong-store" defaultValue={admin?.StoreID}>
         <SelectTrigger>
           <SelectValue placeholder="所属店舗" />
