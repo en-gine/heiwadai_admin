@@ -24,12 +24,12 @@ export type SearchFilterProps = {
 const Page = async ({
   searchParams
 }: {
-  searchParams: { page: number; search: string }
+  searchParams: Promise<{ page: number; search: string }>
 }) => {
   const client = fetcher(UserDataController)
-  const pageParam = searchParams.page
-  const searchParam = searchParams.search
-    ? JSON.parse(searchParams.search)
+  const { page: pageParam, search } = await searchParams
+  const searchParam = search
+    ? JSON.parse(search)
     : (undefined as SearchFilterProps | undefined)
   const currentPage =
     pageParam && Number.isNaN(pageParam) ? Number(pageParam) : 1
