@@ -7,8 +7,9 @@ import { BASE_URL } from "./env"
 
 const authHeader: Interceptor = (next) => async (req) => {
   // リクエストヘッダーにTokenヘッダーを追加
-  req.header.set("Authorization", `${getCookie("accessToken")}`)
-  req.header.set("X-Refresh-Token", `${getCookie("refreshToken")}`)
+  const cookieStore = await cookies()
+  req.header.set("Authorization", `${cookieStore.get("accessToken")?.value}`)
+  req.header.set("X-Refresh-Token", `${cookieStore.get("refreshToken")?.value}`)
   const res = await next(req)
   // レスポンスヘッダーからTokenを取得
   res.header.get("AccessToken")
@@ -22,11 +23,6 @@ const transport = createConnectTransport({
   httpVersion: "1.1",
   interceptors: [authHeader]
 })
-
-const getCookie = (key: string) => {
-  const cookie = cookies().get(key)
-  return cookie?.value
-}
 
 export const fetcher = <T extends ServiceType>(service: T) =>
   createPromiseClient(service, transport)

@@ -14,9 +14,9 @@ import { MagazineListTable } from "./_table"
 export const dynamic = "force-dynamic"
 export const revalidate = 0
 
-const Page = async ({ searchParams }: { searchParams: { page: number } }) => {
+const Page = async ({ searchParams }: { searchParams: Promise<{ page: number }> }) => {
   const client = fetcher(MailMagazineController)
-  const pageParam = searchParams.page
+  const { page: pageParam } = await searchParams
   const currentPage =
     pageParam && Number.isNaN(pageParam) ? Number(pageParam) : 1
 

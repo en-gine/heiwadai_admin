@@ -11,9 +11,9 @@ import { fetcher } from "@/lib/fetch"
 
 import { Form } from "../_form"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(AdminDataController)
-  const adminId = params.id
+  const { id: adminId } = await params
   let admin: JsonValue = {}
   let store: JsonValue = {}
   try {

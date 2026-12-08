@@ -10,10 +10,10 @@ import { fetcher } from "@/lib/fetch"
 
 import { Form } from "../_form"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(AdminCouponController)
 
-  const couponId = params.id
+  const { id: couponId } = await params
   let coupon: JsonValue = {}
   try {
     unstable_noStore()
