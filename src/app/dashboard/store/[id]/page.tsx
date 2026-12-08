@@ -10,9 +10,9 @@ import { fetcher } from "@/lib/fetch"
 
 import { Form } from "../_form"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(StoreController)
-  const storeId = params.id
+  const { id: storeId } = await params
   let data: JsonValue = {}
   try {
     unstable_noStore()

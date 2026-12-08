@@ -8,10 +8,10 @@ import { CouponTable } from "./_coupon"
 import { LoginLogTable } from "./_loginLog"
 import { NewsletterTable } from "./_newsletter"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(UserDataController)
 
-  const userId = params.id
+  const { id: userId } = await params
   let userName: string = ""
   try {
     const userRes = await client.getByID({

@@ -10,9 +10,9 @@ import { fetcher } from "@/lib/fetch"
 
 import { DataCard } from "./_form"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(UserDataController)
-  const userId = params.id
+  const { id: userId } = await params
   let user: JsonValue = {}
   try {
     unstable_noStore()

@@ -8,9 +8,9 @@ import { fetcher } from "@/lib/fetch"
 
 import { Form } from "../_form"
 
-const Page = async ({ params }: { params: { id: string } }) => {
+const Page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const client = fetcher(MailMagazineController)
-  const magazineId = params.id
+  const { id: magazineId } = await params
   let magazine: MailMagazine | undefined
   try {
     unstable_noStore()
